@@ -8,7 +8,7 @@ function HealthPassportContent() {
 const hospitalId = searchParams.get("hospital");
 const hospitalName =
   hospitalId === "1"
-    ? "CityCare Multispeciality Hospital"
+    ? "Healthcare Provider — Not Verified"
     : "Selected Healthcare Provider";
 
 
@@ -613,10 +613,130 @@ const [showPreview, setShowPreview] = useState(false);
     </main>
   );
 }
+
 export default function HealthPassport() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <HealthPassportContent />
-    </Suspense>
+    <main className="min-h-screen bg-gray-50 text-gray-900">
+
+      {/* Navbar */}
+      <nav className="border-b bg-white px-6 py-5">
+        <div className="mx-auto flex max-w-4xl items-center justify-between">
+          <h1 className="text-xl font-bold text-blue-600">
+            🏥 TouristCare
+          </h1>
+
+          <a href="/" className="font-medium text-gray-600">
+            ← Back to Home
+          </a>
+        </div>
+      </nav>
+
+      {/* Header */}
+      <section className="bg-gradient-to-r from-blue-50 to-cyan-50 px-6 py-12">
+        <div className="mx-auto max-w-4xl">
+
+          <span className="rounded-full bg-yellow-100 px-4 py-2 text-sm font-semibold text-yellow-800">
+            Under Development
+          </span>
+
+          <h2 className="mt-6 text-4xl font-bold">
+            🪪 TouristCare Health Passport
+          </h2>
+
+          <p className="mt-4 text-lg text-gray-600">
+            A planned feature to help travelers manage and
+            communicate essential health information.
+          </p>
+
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <section className="mx-auto max-w-4xl space-y-6 px-6 py-10">
+
+        <div className="rounded-2xl border border-yellow-200 bg-yellow-50 p-6">
+
+          <h3 className="text-xl font-bold text-yellow-800">
+            🔐 Your Privacy Comes First
+          </h3>
+
+          <p className="mt-3 leading-7 text-yellow-800">
+            Health Passport is temporarily unavailable while
+            we develop appropriate privacy and security safeguards.
+            Do not enter or share real personal or medical information.
+          </p>
+
+        </div>
+
+        <div className="rounded-2xl border bg-white p-6 shadow-sm">
+
+          <h3 className="text-2xl font-bold">
+            Planned Features
+          </h3>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+
+            {[
+              "🗣️ Preferred language",
+              "⚠️ Allergy information",
+              "💊 Medication information",
+              "🩸 Blood group",
+              "📞 Emergency contact",
+              "🛡️ Insurance information",
+              "🔐 Controlled information sharing",
+              "👨‍⚕️ Authorized provider access"
+            ].map((feature) => (
+              <div
+                key={feature}
+                className="rounded-xl bg-gray-50 p-4 font-medium text-gray-700"
+              >
+                {feature}
+              </div>
+            ))}
+
+          </div>
+
+        </div>
+
+        <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
+
+          <h3 className="text-xl font-bold text-blue-800">
+            Security Development
+          </h3>
+
+          <p className="mt-3 leading-7 text-blue-700">
+            Authentication, encryption, consent management
+            and authorized healthcare provider access must
+            be implemented and tested before this feature
+            accepts real health information.
+          </p>
+
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+
+          <a
+            href="/"
+            className="rounded-xl bg-blue-600 py-4 text-center font-bold text-white hover:bg-blue-700"
+          >
+            Back to Home
+          </a>
+
+          <a
+            href="/emergency"
+            className="rounded-xl bg-red-600 py-4 text-center font-bold text-white hover:bg-red-700"
+          >
+            Emergency Assistance
+          </a>
+
+        </div>
+
+      </section>
+
+      <footer className="border-t bg-white px-6 py-8 text-center text-sm text-gray-500">
+        © 2026 TouristCare · Healthcare assistance for travelers
+      </footer>
+
+    </main>
   );
 }

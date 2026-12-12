@@ -1,180 +1,151 @@
+
 "use client";
 
-import { Suspense, useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-function ProviderViewContent() {
-  const searchParams = useSearchParams();
-  const hospitalId = searchParams.get("hospital");
+import { useEffect } from "react";
 
-  const [sharedData, setSharedData] = useState(null);
+export default function ProviderView() {
 
-  const hospitalName =
-    hospitalId === "1"
-      ? "CityCare Multispeciality Hospital"
-      : "Selected Healthcare Provider";
-
+  // Remove previously stored prototype health information
   useEffect(() => {
-    const data = sessionStorage.getItem("touristcareSharedData");
-
-    if (data) {
-      setSharedData(JSON.parse(data));
+    try {
+      sessionStorage.removeItem("touristcareSharedData");
+    } catch {
+      // Browser storage may be unavailable.
     }
   }, []);
 
-  if (!sharedData) {
-    return (
-      <main className="min-h-screen bg-gray-50 p-6">
-        <div className="mx-auto max-w-3xl rounded-2xl bg-white p-8 text-center shadow">
-          <h1 className="text-2xl font-bold text-gray-900">
-            No Shared Information
-          </h1>
-
-          <p className="mt-3 text-gray-600">
-            The tourist has not shared any Health Passport information yet.
-          </p>
-        </div>
-      </main>
-    );
-  }
-
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-gray-50 text-gray-900">
 
       {/* Header */}
-      <header className="bg-blue-700 px-6 py-6 text-white">
+      <header className="bg-blue-700 px-6 py-8 text-white">
         <div className="mx-auto max-w-4xl">
+
           <p className="text-sm font-semibold">
             🏥 TouristCare Provider Portal
           </p>
 
           <h1 className="mt-2 text-3xl font-bold">
-            Health Passport
+            Healthcare Provider Access
           </h1>
 
-          <p className="mt-1 text-blue-100">
-            Information shared by the tourist
+          <p className="mt-2 text-blue-100">
+            Planned healthcare information sharing platform.
           </p>
+
         </div>
       </header>
 
-      {/* Provider */}
-      <section className="mx-auto max-w-4xl px-6 py-8">
+      {/* Main Content */}
+      <section className="mx-auto max-w-4xl space-y-6 px-6 py-10">
 
-        <div className="rounded-2xl border border-green-200 bg-green-50 p-5">
-          <p className="text-sm font-semibold text-green-700">
-            🏥 Healthcare Provider
-          </p>
+        {/* Access Status */}
+        <div className="rounded-2xl border border-yellow-200 bg-yellow-50 p-6">
 
-          <h2 className="mt-1 text-xl font-bold text-green-900">
-            {hospitalName}
+          <span className="rounded-full bg-yellow-100 px-3 py-1 text-sm font-semibold text-yellow-800">
+            Under Development
+          </span>
+
+          <h2 className="mt-4 text-2xl font-bold text-yellow-900">
+            🔒 Provider Access Temporarily Disabled
           </h2>
 
-          <p className="mt-1 text-sm text-green-700">
-            This information was shared by the tourist through TouristCare.
+          <p className="mt-3 leading-7 text-yellow-800">
+            TouristCare is developing appropriate security
+            and privacy safeguards before allowing healthcare
+            providers to access patient information.
           </p>
+
         </div>
 
-        {/* Shared Information */}
-        <div className="mt-6 rounded-2xl bg-white p-6 shadow">
+        {/* Information Status */}
+        <div className="rounded-2xl border bg-white p-6 shadow-sm">
 
-          <h2 className="text-xl font-bold text-gray-900">
-            📋 Shared Information
+          <h2 className="text-xl font-bold">
+            📋 Patient Information
           </h2>
 
-          <div className="mt-5 space-y-4">
+          <p className="mt-3 text-gray-600">
+            Patient information cannot be accessed through
+            this portal at present.
+          </p>
 
-            {sharedData.language && (
-              <div className="rounded-xl bg-gray-50 p-4">
-                <p className="text-sm text-gray-500">
-                  Preferred Language
-                </p>
+          <div className="mt-5 rounded-xl bg-gray-100 p-5 text-center text-gray-500">
+            No patient information displayed.
+          </div>
 
-                <p className="mt-1 font-semibold text-gray-900">
-                  {sharedData.language}
-                </p>
+        </div>
+
+        {/* Planned Security Features */}
+        <div className="rounded-2xl border bg-white p-6 shadow-sm">
+
+          <h2 className="text-xl font-bold">
+            🛡️ Planned Security Features
+          </h2>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+
+            {[
+              "Healthcare provider authentication",
+              "Provider identity verification",
+              "Patient consent management",
+              "Encrypted health information",
+              "Time-limited information access",
+              "Access history and audit logs"
+            ].map((feature) => (
+              <div
+                key={feature}
+                className="rounded-xl bg-blue-50 p-4 font-medium text-blue-800"
+              >
+                {feature}
               </div>
-            )}
-
-            {sharedData.allergies && (
-              <div className="rounded-xl bg-gray-50 p-4">
-                <p className="text-sm text-gray-500">
-                  Allergies
-                </p>
-
-                <p className="mt-1 font-semibold text-gray-900">
-                  {sharedData.allergies}
-                </p>
-              </div>
-            )}
-
-            {sharedData.medications && (
-              <div className="rounded-xl bg-gray-50 p-4">
-                <p className="text-sm text-gray-500">
-                  Current Medications
-                </p>
-
-                <p className="mt-1 font-semibold text-gray-900">
-                  {sharedData.medications}
-                </p>
-              </div>
-            )}
-
-            {sharedData.bloodGroup && (
-              <div className="rounded-xl bg-gray-50 p-4">
-                <p className="text-sm text-gray-500">
-                  Blood Group
-                </p>
-
-                <p className="mt-1 font-semibold text-gray-900">
-                  {sharedData.bloodGroup}
-                </p>
-              </div>
-            )}
-
-            {sharedData.emergencyContact && (
-              <div className="rounded-xl bg-gray-50 p-4">
-                <p className="text-sm text-gray-500">
-                  Emergency Contact
-                </p>
-
-                <p className="mt-1 font-semibold text-gray-900">
-                  {sharedData.emergencyContact}
-                </p>
-              </div>
-            )}
-
-            {sharedData.insurance && (
-              <div className="rounded-xl bg-gray-50 p-4">
-                <p className="text-sm text-gray-500">
-                  Insurance Information
-                </p>
-
-                <p className="mt-1 font-semibold text-gray-900">
-                  {sharedData.insurance}
-                </p>
-              </div>
-            )}
+            ))}
 
           </div>
 
-          {/* Privacy */}
-          <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-4">
-            <p className="text-sm text-blue-800">
-              🔒 Only information selected by the tourist has been shared.
-            </p>
-          </div>
+        </div>
+
+        {/* Privacy Notice */}
+        <div className="rounded-xl border border-red-200 bg-red-50 p-5">
+
+          <h3 className="font-bold text-red-800">
+            Important Privacy Notice
+          </h3>
+
+          <p className="mt-2 text-sm leading-6 text-red-700">
+            Do not enter, upload or share real patient
+            information through this prototype.
+            Secure provider access has not yet been implemented.
+          </p>
+
+        </div>
+
+        {/* Navigation */}
+        <div className="grid gap-4 sm:grid-cols-2">
+
+          <a
+            href="/"
+            className="rounded-xl bg-blue-600 py-4 text-center font-bold text-white hover:bg-blue-700"
+          >
+            Back to Home
+          </a>
+
+          <a
+            href="/health-passport"
+            className="rounded-xl border border-blue-600 py-4 text-center font-bold text-blue-600 hover:bg-blue-50"
+          >
+            Health Passport Status
+          </a>
 
         </div>
 
       </section>
 
+      {/* Footer */}
+      <footer className="border-t bg-white px-6 py-8 text-center text-sm text-gray-500">
+        © 2026 TouristCare · Healthcare assistance for travelers
+      </footer>
+
     </main>
-  );
-}
-export default function ProviderView() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <ProviderViewContent />
-    </Suspense>
   );
 }

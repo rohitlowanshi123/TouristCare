@@ -17,47 +17,8 @@ export default function FindHealthcare() {
   }
 }, []);
 
-  const hospitals = [
-    {
-      id: 1,
-      name: "CityCare Multispeciality Hospital",
-      city: "Delhi",
-      distance: "2.3 km",
-      languages: ["English", "Hindi"],
-      languageSupport: ["Doctor speaks language"],
-      cost: "₹500 – ₹1,500",
-      specialty: "General & Emergency Care",
-      emergency: true,
-      verification: "Verification pending",
-      source: "Demo data",
-    },
-    {
-      id: 2,
-      name: "Global Health Clinic",
-      city: "Delhi",
-      distance: "4.1 km",
-      languages: ["English", "Hindi", "Tamil"],
-      languageSupport: ["Doctor speaks language", "Hospital translator"],
-      cost: "₹400 – ₹1,200",
-      specialty: "General Medicine",
-      emergency: false,
-      verification: "Verification pending",
-      source: "Demo data",
-    },
-    {
-      id: 3,
-      name: "Tourist Medical Center",
-      city: "Delhi",
-      distance: "5.7 km",
-      languages: ["English", "Hindi"],
-      languageSupport: ["TouristCare translation"],
-      cost: "₹600 – ₹1,800",
-      specialty: "Tourist Medical Assistance",
-      emergency: true,
-      verification: "Verification pending",
-      source: "Demo data",
-    },
-  ];
+  // Only approved hospital records will be added here.
+const hospitals = [];
 
   const filteredHospitals = hospitals.filter((hospital) => {
     const cityMatch =
@@ -68,10 +29,7 @@ export default function FindHealthcare() {
       !emergency || hospital.emergency === true;
 
     const languageMatch =
-      language === "English" ||
-      hospital.languages.includes(language) ||
-      hospital.languageSupport.includes("TouristCare translation");
-
+  hospital.languages.includes(language);
     const supportMatch =
       support === "Any" ||
       hospital.languageSupport.includes(support);
@@ -227,7 +185,9 @@ export default function FindHealthcare() {
                 <option>Any</option>
                 <option>Doctor speaks language</option>
                 <option>Hospital translator</option>
-                <option>TouristCare translation</option>
+                <option disabled>
+  TouristCare translation — Coming soon
+</option>
               </select>
             </div>
 
@@ -320,14 +280,22 @@ export default function FindHealthcare() {
             </div>
 
             <h3 className="mt-4 text-xl font-bold">
-              No matching provider found
+              Verified healthcare listings coming soon
             </h3>
 
             <p className="mx-auto mt-2 max-w-lg text-gray-500">
-              Try another language or communication option.
-              In the future, TouristCare will connect this search
-              to a larger verified healthcare database.
-            </p>
+  TouristCare is currently collecting and verifying
+  healthcare provider information from official sources.
+  No approved hospital listings are currently available.
+  This does not mean healthcare is unavailable in your city.
+</p>
+
+<a
+  href="/emergency"
+  className="mt-5 inline-block rounded-xl bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700"
+>
+  Emergency Assistance
+</a>
 
           </div>
 

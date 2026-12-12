@@ -43,12 +43,11 @@ export default function Home() {
               About
             </a>
 
-            <a
-  href="/health-passport"
+            <span
   className="rounded-lg border border-gray-300 px-5 py-2 text-sm font-medium hover:bg-gray-50"
 >
-  Health Passport
-</a>
+  Health Passport (planned)
+</span>
           </div>
 
         </div>
@@ -82,9 +81,7 @@ export default function Home() {
 
       {/* Description */}
       <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600 md:text-xl">
-        Find trusted hospitals, get directions, connect with healthcare
-        providers, and securely share essential health information —
-        all from one place.
+        TouristCare is a healthcare navigation prototype for travelers. Hospital listings and language information are being verified. Do not enter or share sensitive medical information.
       </p>
 
       {/* Main buttons */}
@@ -100,30 +97,29 @@ export default function Home() {
           </span>
         </a>
 
-        <a
-          href="/health-passport"
+        <span
           className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-7 py-4 font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50"
         >
-          🪪 Health Passport
-        </a>
+          🪪 Health Passport (planned)
+        </span>
 
       </div>
 
       {/* Trust points */}
       <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-600">
         <span className="flex items-center gap-2">
-          <span className="text-green-600">✓</span>
-          Verified providers
+          <span className="text-amber-600">•</span>
+          Verification in progress
         </span>
 
         <span className="flex items-center gap-2">
-          <span className="text-green-600">✓</span>
-          Multilingual support
+          <span className="text-amber-600">•</span>
+          Language support planned
         </span>
 
         <span className="flex items-center gap-2">
-          <span className="text-green-600">✓</span>
-          Secure sharing
+          <span className="text-amber-600">•</span>
+          Sharing under development
         </span>
       </div>
 
@@ -151,14 +147,14 @@ export default function Home() {
               </p>
 
               <h3 className="font-bold text-slate-900">
-                Healthcare near you
+                Healthcare directory preview
               </h3>
             </div>
 
           </div>
 
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-50 text-lg">
-            ✓
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-lg">
+            ⏳
           </div>
 
         </div>
@@ -215,73 +211,14 @@ export default function Home() {
         </div>
 
 
-        {/* Provider card */}
-        <div className="mt-5 rounded-2xl border border-slate-200 p-4">
-
-          <div className="flex items-start justify-between">
-
-            <div className="flex gap-3">
-
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-2xl">
-                🏥
-              </div>
-
-              <div>
-
-                <div className="flex items-center gap-2">
-                  <h4 className="font-bold text-slate-900">
-                    CityCare Hospital
-                  </h4>
-
-                  <span className="rounded-full bg-green-100 px-2 py-1 text-[10px] font-bold text-green-700">
-                    VERIFIED
-                  </span>
-                </div>
-
-                <p className="mt-1 text-sm text-slate-500">
-                  General & Emergency Healthcare
-                </p>
-
-                <div className="mt-2 flex gap-2 text-xs text-slate-500">
-                  <span>🗣️ English</span>
-                  <span>•</span>
-                  <span>🚑 Emergency</span>
-                </div>
-
-              </div>
-
-            </div>
-
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600">
-              2.3 km
-            </span>
-
-          </div>
-
-
-          {/* Provider actions */}
-          <div className="mt-4 grid grid-cols-2 gap-3">
-
-            <a
-              href="/hospital/1"
-              className="rounded-xl bg-blue-600 py-3 text-center text-sm font-bold text-white transition hover:bg-blue-700"
-            >
-              View Hospital
-            </a>
-
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=CityCare+Multispeciality+Hospital+Delhi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-slate-200 py-3 text-center text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-            >
-              Directions
-            </a>
-
-          </div>
-
+        {/* Provider verification status */}
+        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <h4 className="font-bold text-slate-900">Hospital verification in progress</h4>
+          <p className="mt-2 text-sm text-slate-600">
+            No approved hospital listings are currently available. We are collecting information from official sources.
+          </p>
+          <a href="/find" className="mt-4 block rounded-xl bg-blue-600 py-3 text-center text-sm font-bold text-white hover:bg-blue-700">View listing status</a>
         </div>
-
 
         {/* Mini features */}
         <div className="mt-5 grid grid-cols-3 gap-3">
@@ -345,8 +282,8 @@ export default function Home() {
 
         <div className="flex items-center gap-3">
 
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-lg">
-            🔒
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-lg">
+            🪪
           </div>
 
           <div>
@@ -355,7 +292,7 @@ export default function Home() {
             </p>
 
             <p className="text-sm font-bold text-slate-900">
-              Secure sharing
+              Sharing under development
             </p>
           </div>
 
@@ -374,30 +311,30 @@ export default function Home() {
     <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg sm:grid-cols-2 md:grid-cols-4">
 
       <div className="border-b border-slate-100 p-5 text-center md:border-b-0 md:border-r">
-        <p className="text-2xl font-extrabold text-slate-900">24/7</p>
+        <p className="text-2xl font-extrabold text-slate-900">112</p>
         <p className="mt-1 text-sm text-slate-500">
-          Emergency support
+          Emergency helpline (India)
         </p>
       </div>
 
       <div className="border-b border-slate-100 p-5 text-center md:border-b-0 md:border-r">
-        <p className="text-2xl font-extrabold text-slate-900">Verified</p>
+        <p className="text-2xl font-extrabold text-slate-900">Pending</p>
         <p className="mt-1 text-sm text-slate-500">
-          Healthcare providers
+          Provider verification
         </p>
       </div>
 
       <div className="border-b border-slate-100 p-5 text-center md:border-b-0 md:border-r">
-        <p className="text-2xl font-extrabold text-slate-900">Secure</p>
+        <p className="text-2xl font-extrabold text-slate-900">Prototype</p>
         <p className="mt-1 text-sm text-slate-500">
-          Health information sharing
+          Health Passport
         </p>
       </div>
 
       <div className="p-5 text-center">
-        <p className="text-2xl font-extrabold text-slate-900">Global</p>
+        <p className="text-2xl font-extrabold text-slate-900">India</p>
         <p className="mt-1 text-sm text-slate-500">
-          Traveler-focused care
+          Initial pilot region
         </p>
       </div>
 
@@ -422,8 +359,7 @@ export default function Home() {
             </h2>
 
             <p className="mt-4 text-gray-600">
-              Everything a traveler needs when healthcare becomes
-              difficult to navigate.
+              Planned healthcare navigation features for travelers. Hospital listings are not yet available.
             </p>
 
           </div>
@@ -434,37 +370,37 @@ export default function Home() {
             <ServiceCard
               icon="🏥"
               title="Find Healthcare"
-              description="Discover verified hospitals and clinics near your location."
+              description="Hospital directory under development."
             />
 
             <ServiceCard
               icon="🗣️"
               title="Language Assistance"
-              description="Connect with healthcare providers who support your language."
+              description="Language support information will be checked separately."
             />
 
             <ServiceCard
               icon="💰"
               title="Cost Information"
-              description="View available estimated consultation and treatment costs."
+              description="Cost information will be published when confirmed."
             />
 
             <ServiceCard
               icon="🚨"
               title="Emergency Assistance"
-              description="Quickly find appropriate emergency healthcare support."
+              description="Access emergency helpline information for India."
             />
 
             <ServiceCard
               icon="👨‍⚕️"
-              title="Verified Providers"
-              description="Find healthcare providers verified through our platform."
+              title="Provider Verification"
+              description="Provider records will be reviewed before publication."
             />
 
             <ServiceCard
               icon="🌍"
               title="Tourist Support"
-              description="Get healthcare assistance designed specifically for travelers."
+              description="Healthcare navigation features designed for travelers."
             />
 
           </div>
@@ -486,7 +422,7 @@ export default function Home() {
             </p>
 
             <h2 className="mt-3 text-4xl font-bold">
-              Get healthcare assistance in 3 steps
+              Planned healthcare navigation in 3 steps
             </h2>
 
           </div>
@@ -502,14 +438,14 @@ export default function Home() {
 
             <Step
               number="02"
-              title="Choose a verified provider"
-              description="Compare nearby healthcare providers, languages and services."
+              title="Review approved listings (planned)"
+              description="Listings will include confirmed information when available."
             />
 
             <Step
               number="03"
               title="Get assistance"
-              description="Call, navigate or request assistance from the provider."
+              description="Contact providers directly once approved contact information is available."
             />
 
           </div>
@@ -533,13 +469,12 @@ export default function Home() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-red-100">
-            Quickly access appropriate emergency healthcare information
-            and assistance when you're away from home.
+            Access emergency helpline information. In an emergency, contact local emergency services immediately.
           </p>
 
-          <button className="mt-8 rounded-xl bg-white px-8 py-4 font-bold text-red-600 hover:bg-red-50">
+          <a href="/emergency" className="mt-8 inline-block rounded-xl bg-white px-8 py-4 font-bold text-red-600 hover:bg-red-50">
             Get Emergency Assistance
-          </button>
+          </a>
 
         </div>
 
@@ -559,9 +494,7 @@ export default function Home() {
     </h2>
 
     <p className="mx-auto mt-3 max-w-2xl text-gray-600">
-      From finding healthcare to securely sharing essential health
-      information, TouristCare helps travellers navigate healthcare
-      in unfamiliar places.
+      TouristCare is developing tools to help travellers navigate healthcare in unfamiliar places.
     </p>
   </div>
 
@@ -573,8 +506,7 @@ export default function Home() {
         Find Healthcare
       </h3>
       <p className="mt-2 text-gray-600">
-        Search healthcare providers using location, language,
-        emergency care and other useful filters.
+        Preview search filters while provider information is being verified.
       </p>
     </div>
 
@@ -584,8 +516,7 @@ export default function Home() {
         Health Passport
       </h3>
       <p className="mt-2 text-gray-600">
-        Choose exactly which essential health information you
-        want to share with a healthcare provider.
+        Prototype under development. Do not enter or share sensitive medical information.
       </p>
     </div>
 
@@ -595,8 +526,7 @@ export default function Home() {
         Emergency Mode
       </h3>
       <p className="mt-2 text-gray-600">
-        Quickly access emergency healthcare, directions,
-        assistance and your Health Passport.
+        Access emergency helpline information and safety guidance.
       </p>
     </div>
 
@@ -615,8 +545,7 @@ export default function Home() {
             </h3>
 
             <p className="mt-2 max-w-md text-sm text-gray-400">
-              Helping travelers find trusted healthcare when they
-              are away from home.
+              A healthcare navigation prototype for travelers. Provider verification is in progress.
             </p>
 
           </div>

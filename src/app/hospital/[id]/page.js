@@ -1,8 +1,9 @@
+
 "use client";
 
 export default function HospitalDetails() {
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-gray-50 text-gray-900">
 
       {/* Navbar */}
       <nav className="border-b bg-white">
@@ -34,7 +35,6 @@ export default function HospitalDetails() {
         </div>
       </nav>
 
-
       {/* Hospital Header */}
       <section className="bg-gradient-to-br from-blue-50 to-white px-6 py-12">
 
@@ -47,26 +47,17 @@ export default function HospitalDetails() {
             </div>
 
             <div>
+              <h2 className="text-3xl font-bold">
+                Hospital Details
+              </h2>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <span className="mt-3 inline-block rounded-full bg-yellow-100 px-3 py-1 text-sm font-semibold text-yellow-700">
+                Information unavailable
+              </span>
 
-                <h2 className="text-3xl font-bold">
-                  CityCare Multispeciality Hospital
-                </h2>
-
-                <span className="rounded-full bg-yellow-100 px-3 py-1 text-sm font-semibold text-yellow-700">
-  ⏳ Verification Pending
-</span>
-              </div>
-
-              <p className="mt-2 text-gray-600">
-                General & Emergency Healthcare
+              <p className="mt-3 text-gray-600">
+                No approved hospital record is available for this page.
               </p>
-
-              <p className="mt-2 text-gray-500">
-                📍 Delhi, India
-              </p>
-
             </div>
 
           </div>
@@ -75,186 +66,152 @@ export default function HospitalDetails() {
 
       </section>
 
-
       {/* Main Content */}
       <section className="mx-auto grid max-w-6xl gap-6 px-6 py-10 lg:grid-cols-3">
 
-        {/* Left */}
+        {/* Left Side */}
         <div className="space-y-6 lg:col-span-2">
 
-          {/* About */}
-          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+          {/* Verification Notice */}
+          <div className="rounded-2xl border border-yellow-200 bg-yellow-50 p-6 shadow-sm">
 
-            <h3 className="text-xl font-bold">
-              About this hospital
+            <h3 className="text-xl font-bold text-yellow-800">
+              🛡️ Hospital Verification in Progress
             </h3>
 
-            <p className="mt-3 leading-7 text-gray-600">
-              CityCare Multispeciality Hospital provides healthcare
-              services for both local residents and travelers.
-              International and domestic tourists can receive
-              assistance from verified healthcare professionals.
+            <p className="mt-3 leading-7 text-yellow-800">
+              TouristCare is collecting healthcare provider
+              information from official sources.
+              Hospital details will be published only after
+              appropriate review and approval.
             </p>
 
           </div>
 
+          {/* Information Sections */}
+          {[
+            {
+              title: "About this hospital",
+              description: "No approved hospital profile is available."
+            },
+            {
+              title: "Medical Services",
+              description: "Medical services have not been confirmed."
+            },
+            {
+              title: "Languages Supported",
+              description: "Language support has not been confirmed."
+            },
+            {
+              title: "Verification Sources",
+              description: "Official sources and verification dates will be displayed when approved information is available."
+            }
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border bg-white p-6 shadow-sm"
+            >
+              <h3 className="text-xl font-bold">
+                {item.title}
+              </h3>
 
-          {/* Services */}
-          <div className="rounded-2xl border bg-white p-6 shadow-sm">
-
-            <h3 className="text-xl font-bold">
-              Medical Services
-            </h3>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-
-              {[
-                "General Medicine",
-                "Emergency Care",
-                "Internal Medicine",
-                "Diagnostic Services",
-                "Pharmacy",
-                "Health Consultation",
-              ].map((service) => (
-
-                <div
-                  key={service}
-                  className="rounded-xl bg-gray-50 p-4 font-medium"
-                >
-                  ✓ {service}
-                </div>
-
-              ))}
-
+              <p className="mt-3 leading-7 text-gray-600">
+                {item.description}
+              </p>
             </div>
-
-          </div>
-
-
-          {/* Languages */}
-          <div className="rounded-2xl border bg-white p-6 shadow-sm">
-
-            <h3 className="text-xl font-bold">
-              Languages Supported
-            </h3>
-
-            <div className="mt-4 flex flex-wrap gap-3">
-
-              {["English", "Hindi", "Tamil"].map((language) => (
-
-                <span
-                  key={language}
-                  className="rounded-full bg-blue-50 px-4 py-2 font-medium text-blue-700"
-                >
-                  🗣️ {language}
-                </span>
-
-              ))}
-
-            </div>
-
-          </div>
+          ))}
 
         </div>
 
-
-        {/* Right */}
+        {/* Right Side */}
         <div className="space-y-6">
 
           {/* Cost */}
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
 
             <p className="text-sm text-gray-500">
-              Estimated consultation
+              Consultation Cost
             </p>
 
-            <p className="mt-2 text-3xl font-bold text-blue-600">
-              ₹500 - ₹1,500
-            </p>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Actual cost may vary depending on treatment.
+            <p className="mt-2 text-xl font-bold text-gray-700">
+              Not confirmed
             </p>
 
           </div>
 
-
-          {/* Hours */}
+          {/* Opening Hours */}
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
 
             <h3 className="font-bold">
               🕐 Opening Hours
             </h3>
 
-            <div className="mt-4 space-y-3 text-sm">
-
-              <div className="flex justify-between">
-                <span>Monday - Friday</span>
-                <span className="font-semibold">24 Hours</span>
-              </div>
-
-              <div className="flex justify-between">
-                <span>Saturday</span>
-                <span className="font-semibold">24 Hours</span>
-              </div>
-
-              <div className="flex justify-between">
-                <span>Sunday</span>
-                <span className="font-semibold">24 Hours</span>
-              </div>
-
-            </div>
-
-          </div>
-
-
-          {/* Emergency */}
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
-
-            <div className="text-2xl">
-              🚨
-            </div>
-
-            <h3 className="mt-2 font-bold text-red-700">
-              Emergency Care Available
-            </h3>
-
-            <p className="mt-2 text-sm text-red-600">
-              Emergency healthcare is available 24/7.
+            <p className="mt-3 text-gray-600">
+              Not confirmed
             </p>
 
           </div>
 
+          {/* Emergency */}
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
 
-          {/* Buttons */}
+            <h3 className="font-bold text-red-700">
+              🚨 Emergency Care
+            </h3>
+
+            <p className="mt-2 text-sm text-red-600">
+              Emergency care availability is not confirmed.
+              Do not rely on this listing for urgent medical help.
+            </p>
+
+            <a
+              href="/emergency"
+              className="mt-4 block rounded-xl bg-red-600 py-3 text-center font-bold text-white hover:bg-red-700"
+            >
+              Emergency Assistance
+            </a>
+
+          </div>
+
+          {/* Disabled Actions */}
           <div className="space-y-3">
 
-            <button className="w-full rounded-xl bg-blue-600 py-4 font-bold text-white hover:bg-blue-700">
-              📞 Call Hospital
+            <button
+              type="button"
+              disabled
+              className="w-full cursor-not-allowed rounded-xl bg-gray-200 py-4 font-bold text-gray-500"
+            >
+              📞 Call Hospital — Unavailable
             </button>
 
-           <a
-  href="https://www.google.com/maps/search/?api=1&query=CityCare+Multispeciality+Hospital+Delhi"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="flex w-full items-center justify-center rounded-xl border border-gray-300 py-4 font-semibold hover:bg-gray-50"
->
-  📍 Get Directions
-</a>
-            
-  <a
-  href="/health-passport?hospital=1"
-  className="mt-4 flex w-full items-center justify-center rounded-xl border-2 border-blue-600 py-4 font-semibold text-blue-600 hover:bg-blue-50"
->
-  🪪 Share Health Passport
-</a>
+            <button
+              type="button"
+              disabled
+              className="w-full cursor-not-allowed rounded-xl bg-gray-200 py-4 font-bold text-gray-500"
+            >
+              📍 Get Directions — Unavailable
+            </button>
+
+            <button
+              type="button"
+              disabled
+              className="w-full cursor-not-allowed rounded-xl bg-gray-200 py-4 font-bold text-gray-500"
+            >
+              🪪 Health Passport — Under Development
+            </button>
+
+            <a
+              href="/find"
+              className="block rounded-xl bg-blue-600 py-4 text-center font-bold text-white hover:bg-blue-700"
+            >
+              Back to Healthcare Search
+            </a>
 
           </div>
 
         </div>
 
       </section>
-
 
       {/* Footer */}
       <footer className="bg-gray-950 px-6 py-8 text-center text-sm text-gray-400">
