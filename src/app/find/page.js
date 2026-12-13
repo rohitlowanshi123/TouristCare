@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-
+import approvedHospitals from "../../../nlp/hospitals_approved.json";
 export default function FindHealthcare() {
   const [city, setCity] = useState("");
   const [type, setType] = useState("Doctor");
@@ -18,24 +18,64 @@ export default function FindHealthcare() {
 }, []);
 
   // Only approved hospital records will be added here.
-const hospitals = [];
+const hospitals = approvedHospitals.map((record) => {
+  const fields = record.fields || {};
+
+  return {
+    id: record.id,
+    name: fields.name,
+    city: fields.city || "",
+    address: fields.address,
+    pincode: fields.pincode,
+    distance: "Distance not calculated",
+    verification: "Reviewed listing",
+    source: "TouristCare reviewed records",
+    specialty: fields.specialty || "Not confirmed",
+    cost: fields.consultation_cost ?? "Not confirmed",
+    languages: Array.isArray(fields.languages)
+      ? fields.languages
+      : [],
+    languageSupport: Array.isArray(fields.language_support)
+      ? fields.language_support
+      : [],
+    services: Array.isArray(fields.services)
+      ? fields.services
+      : [],
+    emergency: fields.emergency_available === true
+  };
+});
 
   const filteredHospitals = hospitals.filter((hospital) => {
-    const cityMatch =
-      city === "" ||
-      hospital.city.toLowerCase().includes(city.toLowerCase());
+  const cityMatch =
+    city.trim() === "" ||
+    hospital.city.toLowerCase().includes(
+      city.trim().toLowerCase()
+    );
 
-    const emergencyMatch =
-      !emergency || hospital.emergency === true;
+  const emergencyMatch =
+    !(emergency || type === "Emergency") ||
+    hospital.emergency === true;
 
-    const languageMatch =
-  hospital.languages.includes(language);
-    const supportMatch =
-      support === "Any" ||
-      hospital.languageSupport.includes(support);
+  const languageMatch =
+    hospital.languages.includes(language);
 
-    return cityMatch && emergencyMatch && languageMatch && supportMatch;
-  });
+  const supportMatch =
+    support === "Any" ||
+    hospital.languageSupport.includes(support);
+
+  const typeMatch =
+    type === "Emergency"
+      ? hospital.emergency === true
+      : hospital.services.includes(type);
+
+  return (
+    cityMatch &&
+    emergencyMatch &&
+    languageMatch &&
+    supportMatch &&
+    typeMatch
+  );
+});
 
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900">

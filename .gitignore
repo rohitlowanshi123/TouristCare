@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Python NLP environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+# Internal hospital verification data
+nlp/hospitals_raw.json
+nlp/hospitals_review.json
+nlp/verification_records.json

@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TouristCare – NLP-Powered Healthcare Assistance for Travelers
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+TouristCare is a healthcare navigation web application designed to help domestic and international travelers find reliable healthcare information in unfamiliar cities.
+
+The project uses Natural Language Processing (NLP) to extract, process and compare hospital information collected from official sources.
+
+## Problem Statement
+
+Travelers often face difficulties finding reliable hospitals, understanding language availability and accessing accurate healthcare information. TouristCare aims to address these challenges through an NLP-assisted hospital information verification system.
+
+## NLP Techniques Implemented
+
+- Text preprocessing and cleaning
+- Tokenization using spaCy
+- Information extraction
+- Regular expression-based pattern matching
+- Fuzzy string matching using RapidFuzz
+- Cross-source hospital name comparison
+- Structured data generation using JSON
+
+## System Architecture
+
+Official Sources → Data Collection → NLP Processing → Cross-Source Matching → Human Verification → Publication Safety Check → Next.js Website
+
+## Technology Stack
+
+**Frontend:** Next.js, React.js, JavaScript, Tailwind CSS
+
+**NLP:** Python, spaCy, RapidFuzz, Regular Expressions
+
+**Data Collection:** Requests, BeautifulSoup
+
+**Data Storage:** JSON
+
+**Deployment:** GitHub and Vercel
+
+## Key Features
+
+- NLP-assisted hospital information extraction
+- Hospital name similarity analysis
+- Field-level verification
+- Healthcare search filters
+- Emergency assistance
+- Publication safety validation
+- Planned Health Passport functionality
+
+## NLP Results
+
+The initial experiment collected four hospital records from official sources in Indore.
+
+Two records were identified as possible cross-source matches. All records require human verification before publication.
+
+Similarity scores represent textual similarity, not medical reliability or hospital authenticity.
+
+## Installation
+
+Clone the repository:
 
 ```bash
+git clone https://github.com/rohitlowanshi123/TouristCare.git
+cd TouristCare
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For the Python NLP environment:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+cd nlp
+python -m venv .venv
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Activate the virtual environment on Windows:
 
-## Learn More
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-To learn more about Next.js, take a look at the following resources:
+Internal verification records are excluded from the public repository and must be generated or prepared locally before running the complete verification pipeline.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Safety and Privacy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+TouristCare does not automatically publish unverified hospital information. Human review and source-based verification are required.
 
-## Deploy on Vercel
+The application is an academic prototype, not a medical diagnosis or treatment system. Health Passport sharing remains under development.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The NLP engine currently integrates with the website through approved JSON data rather than a real-time API.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Scope
+
+- Multilingual healthcare search
+- Named Entity Recognition
+- Real-time NLP API integration
+- Expansion to additional cities
+- Secure Health Passport sharing
+- Automated source monitoring
+
+## Live Website
+
+https://tourist-care-six.vercel.app/
+
+## Developed By
+
+**Rohit Lowanshi**
+
+B.Tech – Indore Institute of Science and Technology
+
+Academic NLP Project – 2026
