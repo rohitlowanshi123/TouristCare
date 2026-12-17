@@ -102,10 +102,3 @@ The NLP engine currently integrates with the website through approved JSON data 
 
 https://tourist-care-six.vercel.app/
 
-## Developed By
-
-**Rohit Lowanshi**
-
-B.Tech – Indore Institute of Science and Technology
-
-Academic NLP Project – 2026
