@@ -1,4 +1,33 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
+
 export default function Home() {
+  const [hospitals, setHospitals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    async function loadHospitals() {
+      try {
+        const { data, error } = await supabase.rpc("get_published_hospitals");
+        if (error) throw error;
+        if (active) setHospitals(data || []);
+      } catch (err) {
+        console.error(err);
+        if (active) setError(true);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    loadHospitals();
+    return () => { active = false; };
+  }, []);
+
+  const count = hospitals.length;
+  const featured = hospitals[0];
   return (
     <main className="min-h-screen bg-white text-gray-900">
 
@@ -147,14 +176,14 @@ export default function Home() {
               </p>
 
               <h3 className="font-bold text-slate-900">
-                Healthcare directory preview
+                Healthcare directory
               </h3>
             </div>
 
           </div>
 
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-lg">
-            ⏳
+            {loading ? "⏳" : error || count === 0 ? "ℹ️" : "✓"}
           </div>
 
         </div>
@@ -211,13 +240,33 @@ export default function Home() {
         </div>
 
 
-        {/* Provider verification status */}
-        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <h4 className="font-bold text-slate-900">Hospital verification in progress</h4>
-          <p className="mt-2 text-sm text-slate-600">
-            No approved hospital listings are currently available. We are collecting information from official sources.
-          </p>
-          <a href="/find" className="mt-4 block rounded-xl bg-blue-600 py-3 text-center text-sm font-bold text-white hover:bg-blue-700">View listing status</a>
+        {/* Live directory status */}
+        <div className={`mt-5 rounded-2xl border p-5 ${
+          !loading && !error && count > 0
+            ? "border-green-200 bg-green-50"
+            : "border-amber-200 bg-amber-50"
+        }`}>
+          <h4 className="font-bold text-slate-900">Live healthcare directory</h4>
+          <div aria-live="polite">
+            {loading ? (
+              <p className="mt-2 text-sm text-slate-600">Loading hospital listings...</p>
+            ) : error ? (
+              <p className="mt-2 text-sm text-slate-600">Directory information is temporarily unavailable.</p>
+            ) : count === 0 ? (
+              <p className="mt-2 text-sm text-slate-600">No approved hospital listings are currently available.</p>
+            ) : (
+              <>
+                <p className="mt-2 text-3xl font-extrabold text-green-700">{count}</p>
+                <p className="text-sm text-slate-600">Approved hospital {count === 1 ? "listing" : "listings"}</p>
+                <a href={`/hospital/${encodeURIComponent(featured.hospital_code)}`} className="mt-3 block font-bold text-slate-900 hover:text-blue-600">
+                  {featured.name}
+                </a>
+                <p className="text-sm text-slate-600">{featured.city}, {featured.state}</p>
+                <p className="mt-2 text-xs text-slate-600">Identity reviewed. Medical services and language support are not yet confirmed.</p>
+              </>
+            )}
+          </div>
+          <a href="/find" className="mt-4 block rounded-xl bg-blue-600 py-3 text-center text-sm font-bold text-white hover:bg-blue-700">Find Healthcare</a>
         </div>
 
         {/* Mini features */}
@@ -318,9 +367,9 @@ export default function Home() {
       </div>
 
       <div className="border-b border-slate-100 p-5 text-center md:border-b-0 md:border-r">
-        <p className="text-2xl font-extrabold text-slate-900">Pending</p>
+        <p className="text-2xl font-extrabold text-slate-900">{loading ? "…" : error ? "Unavailable" : count}</p>
         <p className="mt-1 text-sm text-slate-500">
-          Provider verification
+          Approved hospital listings
         </p>
       </div>
 
@@ -359,7 +408,7 @@ export default function Home() {
             </h2>
 
             <p className="mt-4 text-gray-600">
-              Planned healthcare navigation features for travelers. Hospital listings are not yet available.
+              Explore our healthcare directory. Additional provider information is being reviewed.
             </p>
 
           </div>
@@ -370,7 +419,7 @@ export default function Home() {
             <ServiceCard
               icon="🏥"
               title="Find Healthcare"
-              description="Hospital directory under development."
+              description="Search approved hospital identity listings by city or hospital name."
             />
 
             <ServiceCard
@@ -422,7 +471,7 @@ export default function Home() {
             </p>
 
             <h2 className="mt-3 text-4xl font-bold">
-              Planned healthcare navigation in 3 steps
+              Healthcare navigation in 3 steps
             </h2>
 
           </div>
@@ -438,8 +487,8 @@ export default function Home() {
 
             <Step
               number="02"
-              title="Review approved listings (planned)"
-              description="Listings will include confirmed information when available."
+              title="Review approved listings"
+              description="View reviewed hospital identity information and clearly labelled unconfirmed details."
             />
 
             <Step
@@ -506,7 +555,7 @@ export default function Home() {
         Find Healthcare
       </h3>
       <p className="mt-2 text-gray-600">
-        Preview search filters while provider information is being verified.
+        Search reviewed hospital listings while additional provider information is being verified.
       </p>
     </div>
 
